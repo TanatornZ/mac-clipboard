@@ -4,13 +4,16 @@ import AppKit
 /// A single row in the clipboard history list.
 ///
 /// Shows a text preview (up to 3 lines) or an image thumbnail.
-/// Action buttons (copy / delete) appear on hover.
+/// Action buttons (pin / copy / delete) appear on hover.
 struct ClipboardItemRow: View {
 
     // MARK: - Inputs
 
     let item: ClipboardItem
-    let onCopy: () -> Void
+    /// `true` when this row is the keyboard-selected item.
+    let isSelected: Bool
+    let onCopy:   () -> Void
+    let onPin:    () -> Void
     let onDelete: () -> Void
 
     // MARK: - State
@@ -21,10 +24,17 @@ struct ClipboardItemRow: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 8) {
+            // Pinned indicator (always visible for pinned items)
+            if item.isPinned {
+                Image(systemName: "star.fill")
+                    .font(.system(size: 9))
+                    .foregroundColor(.yellow)
+            }
+
             contentPreview
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            if isHovered {
+            if isHovered || isSelected {
                 actionButtons
                     .transition(.opacity.animation(.easeInOut(duration: 0.12)))
             }
@@ -33,9 +43,13 @@ struct ClipboardItemRow: View {
         .padding(.horizontal, 4)
         .background(
             RoundedRectangle(cornerRadius: 6)
-                .fill(isHovered
-                      ? Color.accentColor.opacity(0.10)
-                      : Color.clear)
+                .fill(
+                    isSelected
+                        ? Color.accentColor.opacity(0.20)
+                        : isHovered
+                            ? Color.accentColor.opacity(0.10)
+                            : Color.clear
+                )
         )
         .contentShape(Rectangle())
         .onHover { hovering in
@@ -111,6 +125,16 @@ struct ClipboardItemRow: View {
 
     private var actionButtons: some View {
         HStack(spacing: 4) {
+            // Pin / unpin
+            Button(action: onPin) {
+                Image(systemName: item.isPinned ? "star.slash" : "star")
+                    .font(.system(size: 11))
+                    .foregroundColor(item.isPinned ? .yellow : .secondary)
+            }
+            .buttonStyle(.borderless)
+            .help(item.isPinned ? "Unpin item" : "Pin item")
+
+            // Copy
             Button(action: onCopy) {
                 Image(systemName: "doc.on.doc")
                     .font(.system(size: 11))
@@ -118,6 +142,7 @@ struct ClipboardItemRow: View {
             .buttonStyle(.borderless)
             .help("Copy to clipboard")
 
+            // Delete
             Button(action: onDelete) {
                 Image(systemName: "trash")
                     .font(.system(size: 11))
