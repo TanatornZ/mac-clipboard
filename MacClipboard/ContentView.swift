@@ -130,23 +130,34 @@ struct ContentView: View {
         if filteredItems.isEmpty {
             emptyStateView
         } else {
-            List {
-                if !pinnedItems.isEmpty {
-                    Section {
-                        ForEach(pinnedItems) { item in rowView(for: item) }
-                    } header: {
-                        sectionHeader("Pinned")
-                    }
-                    Section {
+            ScrollViewReader { proxy in
+                List {
+                    if !pinnedItems.isEmpty {
+                        Section {
+                            ForEach(pinnedItems) { item in rowView(for: item) }
+                        } header: {
+                            sectionHeader("Pinned")
+                        }
+                        Section {
+                            ForEach(regularItems) { item in rowView(for: item) }
+                        } header: {
+                            sectionHeader("Recent")
+                        }
+                    } else {
                         ForEach(regularItems) { item in rowView(for: item) }
-                    } header: {
-                        sectionHeader("Recent")
                     }
-                } else {
-                    ForEach(regularItems) { item in rowView(for: item) }
+                }
+                .listStyle(.plain)
+                // Scroll to the top whenever a new item is prepended to the list.
+                // `filteredItems.first?.id` changes only when the leading element
+                // is replaced (new capture), not when items are deleted or filtered.
+                .onChange(of: filteredItems.first?.id) { firstID in
+                    guard let id = firstID else { return }
+                    withAnimation {
+                        proxy.scrollTo(id, anchor: .top)
+                    }
                 }
             }
-            .listStyle(.plain)
         }
     }
 
