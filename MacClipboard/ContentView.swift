@@ -173,7 +173,6 @@ struct ContentView: View {
             onDelete: { clipboardManager.remove(item) }
         )
         .listRowInsets(EdgeInsets(top: 2, leading: 8, bottom: 2, trailing: 8))
-        .listRowSeparator(.visible)
         .onTapGesture { selectedItemID = item.id }
     }
 
