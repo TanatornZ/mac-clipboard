@@ -103,7 +103,7 @@ struct ContentView: View {
             Image(systemName: "tray")
                 .font(.system(size: 36, weight: .light))
                 .foregroundColor(.secondary)
-            Text(searchText.isEmpty ? "No clipboard history yet" : "No results for "\(searchText)"")
+            Text(searchText.isEmpty ? "No clipboard history yet" : "No results for \"\(searchText)\"")
                 .font(.callout)
                 .foregroundColor(.secondary)
             if !searchText.isEmpty {
