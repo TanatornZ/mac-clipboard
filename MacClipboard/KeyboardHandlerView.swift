@@ -84,6 +84,7 @@ struct KeyboardHandlerView: NSViewRepresentable {
                 return delta > 0 ? items.first?.id : items.last?.id
             }
             let newIdx = (idx + delta).clamped(to: 0...(items.count - 1))
+            guard newIdx < items.count else { return items.last?.id }
             return items[newIdx].id
         }
     }

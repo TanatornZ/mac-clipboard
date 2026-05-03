@@ -35,9 +35,9 @@ final class ClipboardSettings: ObservableObject {
 
     init() {
         let storedMax = UserDefaults.standard.integer(forKey: Keys.maxItems)
-        maxItems = storedMax > 0 ? storedMax : Self.defaultMaxItems
+        maxItems = (10...500).contains(storedMax) ? storedMax : Self.defaultMaxItems
 
         let storedInterval = UserDefaults.standard.double(forKey: Keys.pollInterval)
-        pollInterval = storedInterval > 0 ? storedInterval : Self.defaultPollInterval
+        pollInterval = (0.25...5.0).contains(storedInterval) ? storedInterval : Self.defaultPollInterval
     }
 }

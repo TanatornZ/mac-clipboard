@@ -27,9 +27,20 @@ final class PersistenceManager {
     // MARK: - Init
 
     private init() {
-        let base = FileManager.default
-            .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        guard let base = FileManager.default
+            .urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
             .appendingPathComponent("MacClipboard", isDirectory: true)
+        else {
+            // Extremely unlikely; fall back to a temp dir so the app still works.
+            let fallback = URL(fileURLWithPath: NSTemporaryDirectory())
+                .appendingPathComponent("MacClipboard", isDirectory: true)
+            appSupportURL = fallback
+            catalogURL    = fallback.appendingPathComponent("history.json")
+            imagesDir     = fallback.appendingPathComponent("Images", isDirectory: true)
+            try? FileManager.default.createDirectory(at: imagesDir,
+                                                     withIntermediateDirectories: true)
+            return
+        }
         appSupportURL = base
         catalogURL    = base.appendingPathComponent("history.json")
         imagesDir     = base.appendingPathComponent("Images", isDirectory: true)
