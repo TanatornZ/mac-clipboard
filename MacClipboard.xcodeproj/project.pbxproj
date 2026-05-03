@@ -16,6 +16,10 @@
 		AA0000000000000000000B07 /* ClipboardItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A07 /* ClipboardItemRow.swift */; };
 		AA0000000000000000000B08 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A08 /* Assets.xcassets */; };
 		AA0000000000000000000B09 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A09 /* Carbon.framework */; };
+		AA0000000000000000000B0A /* ClipboardSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0C /* ClipboardSettings.swift */; };
+		AA0000000000000000000B0B /* PersistenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0D /* PersistenceManager.swift */; };
+		AA0000000000000000000B0C /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0E /* PreferencesView.swift */; };
+		AA0000000000000000000B0D /* KeyboardHandlerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0F /* KeyboardHandlerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +34,10 @@
 		AA0000000000000000000A09 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 		AA0000000000000000000A0A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA0000000000000000000A0B /* MacClipboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacClipboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000A0C /* ClipboardSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardSettings.swift; sourceTree = "<group>"; };
+		AA0000000000000000000A0D /* PersistenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceManager.swift; sourceTree = "<group>"; };
+		AA0000000000000000000A0E /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000A0F /* KeyboardHandlerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardHandlerView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,6 +71,10 @@
 				AA0000000000000000000A05 /* HotkeyManager.swift */,
 				AA0000000000000000000A06 /* ContentView.swift */,
 				AA0000000000000000000A07 /* ClipboardItemRow.swift */,
+				AA0000000000000000000A0C /* ClipboardSettings.swift */,
+				AA0000000000000000000A0D /* PersistenceManager.swift */,
+				AA0000000000000000000A0E /* PreferencesView.swift */,
+				AA0000000000000000000A0F /* KeyboardHandlerView.swift */,
 				AA0000000000000000000A08 /* Assets.xcassets */,
 				AA0000000000000000000A0A /* Info.plist */,
 			);
@@ -161,6 +173,10 @@
 				AA0000000000000000000B05 /* HotkeyManager.swift in Sources */,
 				AA0000000000000000000B06 /* ContentView.swift in Sources */,
 				AA0000000000000000000B07 /* ClipboardItemRow.swift in Sources */,
+				AA0000000000000000000B0A /* ClipboardSettings.swift in Sources */,
+				AA0000000000000000000B0B /* PersistenceManager.swift in Sources */,
+				AA0000000000000000000B0C /* PreferencesView.swift in Sources */,
+				AA0000000000000000000B0D /* KeyboardHandlerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -9,7 +9,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var statusItem: NSStatusItem!
     private var popover: NSPopover!
-    private let clipboardManager = ClipboardManager()
+
+    private let settings = ClipboardSettings()
+    private lazy var clipboardManager = ClipboardManager(settings: settings)
 
     /// Tracks click-outside events so the popover can be closed when the user
     /// clicks elsewhere on the screen.
@@ -29,6 +31,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         HotkeyManager.shared.unregister()
+        // Flush any pending debounced save immediately on quit.
+        PersistenceManager.shared.save(clipboardManager.items)
     }
 
     // MARK: - Status Bar
@@ -50,7 +54,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         popover.contentSize = NSSize(width: 340, height: 500)
         popover.behavior = .transient
         popover.contentViewController = NSHostingController(
-            rootView: ContentView(clipboardManager: clipboardManager) { [weak self] item in
+            rootView: ContentView(
+                clipboardManager: clipboardManager,
+                settings: settings
+            ) { [weak self] item in
                 self?.didSelectItem(item)
             }
         )
