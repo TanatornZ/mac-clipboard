@@ -1,0 +1,71 @@
+{
+  "" : {
+    "const-values" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary.swiftconstvalues",
+    "dependencies" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary.d",
+    "diagnostics" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary.dia",
+    "emit-module-dependencies" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary-emit-module.dia",
+    "pch" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary.swiftdeps"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/AppDelegate.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/AppDelegate.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/AppDelegate.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/AppDelegate.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/ClipboardItem.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardItem.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardItem.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardItem.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/ClipboardItemRow.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardItemRow.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardItemRow.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardItemRow.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/ClipboardManager.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardManager.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardManager.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardManager.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/ClipboardSettings.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardSettings.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardSettings.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ClipboardSettings.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/ContentView.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/ContentView.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/HotkeyManager.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/HotkeyManager.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/HotkeyManager.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/HotkeyManager.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/KeyboardHandlerView.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/KeyboardHandlerView.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/KeyboardHandlerView.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/KeyboardHandlerView.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/MacClipboardApp.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboardApp.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboardApp.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboardApp.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/PersistenceManager.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/PersistenceManager.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/PersistenceManager.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/PersistenceManager.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/PreferencesView.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/PreferencesView.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/PreferencesView.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/PreferencesView.o"
+  },
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

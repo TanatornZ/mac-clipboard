@@ -1,0 +1,80 @@
+{
+  "source": "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/ContentView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Clipboard History",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 80
+        }
+      },
+      {
+        "comment": "",
+        "key": "Preferences",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 91
+        }
+      },
+      {
+        "comment": "",
+        "key": "Clear All",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 93
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search…",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 111
+        }
+      },
+      {
+        "comment": "",
+        "key": "Copy something to get started, or clear the search.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 197
+        }
+      },
+      {
+        "comment": "",
+        "key": "No clipboard history yet",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 192
+        }
+      },
+      {
+        "comment": "",
+        "key": "No results for \"%@\"",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 193
+        }
+      },
+      {
+        "comment": "",
+        "key": "⌘⇧V to open / close  ·  ↑↓ navigate  ·  ↵ paste",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 209
+        }
+      },
+      {
+        "comment": "",
+        "key": "Quit",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 213
+        }
+      }
+    ]
+  },
+  "version": 1
+}
