@@ -2,122 +2,73 @@ import AppKit
 import Carbon
 import SwiftUI
 
-/// An invisible `NSViewRepresentable` that installs a local key-event monitor
-/// for the clipboard history panel.
-///
-/// Intercepted keys (↑ ↓ Return) are consumed (the handler returns `nil`);
-/// all other keys are passed through so the search field keeps working.
+/// Routes history shortcuts only while the history popover is handling keyboard input.
 struct KeyboardHandlerView: NSViewRepresentable {
-
-    // MARK: - Inputs
-
     @Binding var selectedItemID: UUID?
-    /// All items in display order (pinned first, then regular).
     let items: [ClipboardItem]
-    /// Called when the user confirms a selection with Return / Enter.
+    let isEnabled: Bool
     let onConfirm: (ClipboardItem) -> Void
 
-    // MARK: - Coordinator
-
     final class Coordinator {
-
-        // Keep mutable references so the monitor always sees fresh values.
-        var selectedItemID: Binding<UUID?>
-        var items: [ClipboardItem]
-        var onConfirm: (ClipboardItem) -> Void
+        var handler: KeyboardHandlerView
         private var monitor: Any?
 
-        init(selectedItemID: Binding<UUID?>,
-             items: [ClipboardItem],
-             onConfirm: @escaping (ClipboardItem) -> Void) {
-            self.selectedItemID = selectedItemID
-            self.items          = items
-            self.onConfirm      = onConfirm
+        init(handler: KeyboardHandlerView) {
+            self.handler = handler
         }
 
-        func install() {
-            guard monitor == nil else { return }
-            monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-                self?.handle(event: event) ?? event
+        func install(in view: NSView) {
+            monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self, weak view] event in
+                guard let self = self, let window = view?.window, window.isVisible, event.window === window else {
+                    return event
+                }
+                return self.handler.handle(event)
             }
         }
 
         func uninstall() {
-            if let m = monitor {
-                NSEvent.removeMonitor(m)
-                monitor = nil
+            if let monitor = monitor {
+                NSEvent.removeMonitor(monitor)
+                self.monitor = nil
             }
-        }
-
-        private func handle(event: NSEvent) -> NSEvent? {
-            switch Int(event.keyCode) {
-            case kVK_Return, kVK_ANSI_KeypadEnter:
-                if let id   = selectedItemID.wrappedValue,
-                   let item = items.first(where: { $0.id == id }) {
-                    onConfirm(item)
-                } else if let first = items.first {
-                    // Nothing selected yet — confirm the first visible item.
-                    onConfirm(first)
-                }
-                return nil
-
-            case kVK_UpArrow:
-                selectedItemID.wrappedValue = movingSelection(by: -1)
-                return nil
-
-            case kVK_DownArrow:
-                selectedItemID.wrappedValue = movingSelection(by: +1)
-                return nil
-
-            default:
-                return event
-            }
-        }
-
-        /// Returns the UUID that results from moving the current selection by
-        /// `delta` positions (+1 = down, –1 = up).  Clamps at the list edges.
-        private func movingSelection(by delta: Int) -> UUID? {
-            guard !items.isEmpty else { return nil }
-            guard let current = selectedItemID.wrappedValue,
-                  let idx = items.firstIndex(where: { $0.id == current }) else {
-                // No current selection: jump to first (↓) or last (↑).
-                return delta > 0 ? items.first?.id : items.last?.id
-            }
-            let newIdx = (idx + delta).clamped(to: 0...(items.count - 1))
-            guard newIdx < items.count else { return items.last?.id }
-            return items[newIdx].id
         }
     }
 
-    // MARK: - NSViewRepresentable
-
     func makeCoordinator() -> Coordinator {
-        Coordinator(selectedItemID: $selectedItemID,
-                    items: items,
-                    onConfirm: onConfirm)
+        Coordinator(handler: self)
     }
 
     func makeNSView(context: Context) -> NSView {
-        context.coordinator.install()
-        return NSView()
+        let view = NSView()
+        context.coordinator.install(in: view)
+        return view
     }
 
     func updateNSView(_ nsView: NSView, context: Context) {
-        // Keep coordinator's copies fresh on every SwiftUI render pass.
-        context.coordinator.selectedItemID = $selectedItemID
-        context.coordinator.items          = items
-        context.coordinator.onConfirm      = onConfirm
+        context.coordinator.handler = self
     }
 
     static func dismantleNSView(_ nsView: NSView, coordinator: Coordinator) {
         coordinator.uninstall()
     }
-}
 
-// MARK: - Comparable clamping helper
+    func handle(_ event: NSEvent) -> NSEvent? {
+        guard isEnabled, !items.isEmpty,
+              event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty else {
+            return event
+        }
 
-private extension Comparable {
-    func clamped(to range: ClosedRange<Self>) -> Self {
-        min(max(self, range.lowerBound), range.upperBound)
+        let selectedIndex = items.firstIndex { $0.id == selectedItemID }
+        switch Int(event.keyCode) {
+        case kVK_Return, kVK_ANSI_KeypadEnter:
+            onConfirm(items[selectedIndex ?? 0])
+        case kVK_UpArrow:
+            selectedItemID = items[selectedIndex.map { max(0, $0 - 1) } ?? (items.count - 1)].id
+        case kVK_DownArrow:
+            selectedItemID = items[selectedIndex.map { min(items.count - 1, $0 + 1) } ?? 0].id
+        default:
+            return event
+        }
+        return nil
     }
 }

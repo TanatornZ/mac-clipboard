@@ -14,7 +14,7 @@ A lightweight macOS clipboard manager built with SwiftUI that lives in the menu 
 | **Persistence** | History is saved to disk and restored on next launch — text stored as JSON, images as PNG files in Application Support |
 | **Pinned items** | Star ★ any entry to pin it; pinned items stay at the top and are never auto-removed by the history limit |
 | **Preferences** | Click the ⚙ gear icon to configure the history limit (10–500 items) and poll interval (0.25–5 s); settings are stored in UserDefaults |
-| **Keyboard navigation** | Use **↑ / ↓** to move through the list and **↵ Return** to paste the highlighted item — no mouse required |
+| **Keyboard navigation** | Use **↑ / ↓** to move through history and **↵ Return** to copy the highlighted item for pasting |
 | **Menu-bar only** | Runs as a status-bar app — no Dock icon, no main window |
 
 ## Requirements
@@ -41,10 +41,10 @@ A clipboard icon (🗒) will appear in the menu bar.
 | Action | How |
 |---|---|
 | Open / close history | **⌘ ⇧ V** (global hotkey) or click the menu-bar icon |
-| Copy item to clipboard | Click the row, or hover and press the **copy** button |
-| Pin / unpin item | Hover over a row and press the **★ star** button |
-| Delete item from history | Hover over a row and press the **trash** button |
-| Keyboard navigation | **↑ / ↓** to move selection, **↵** to copy & paste selected item |
+| Copy item to clipboard | Click a clip's preview or copy icon |
+| Pin / unpin item | Click the clip's **★ star** button |
+| Delete item from history | Click the clip's **trash** button |
+| Keyboard navigation | **↑ / ↓** to move selection, **↵** to copy, then **⌘V** in the previous app |
 | Clear all history | Click **Clear All** in the top-right corner |
 | Open preferences | Click the **⚙** gear icon in the header |
 | Quit | Right-click the menu-bar icon → **Quit MacClipboard**, or press **Quit** in the panel footer |
