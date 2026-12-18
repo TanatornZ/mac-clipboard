@@ -1,0 +1,12 @@
+{
+  "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/MacClipboardApp.swift" : {
+    "abi-baseline-json" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard.abi.json",
+    "const-values" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary.swiftconstvalues",
+    "dependencies" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary.d",
+    "diagnostics" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-primary.dia",
+    "objc-header" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard-Swift.h",
+    "swiftdoc" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard.swiftdoc",
+    "swiftmodule" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard.swiftmodule",
+    "swiftsourceinfo" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/MacClipboard.build/Release/MacClipboard.build/Objects-normal/arm64/MacClipboard.swiftsourceinfo"
+  }
+}

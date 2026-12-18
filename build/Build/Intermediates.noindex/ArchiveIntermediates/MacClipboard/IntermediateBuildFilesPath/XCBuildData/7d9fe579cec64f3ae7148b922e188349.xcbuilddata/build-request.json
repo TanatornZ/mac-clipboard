@@ -1,0 +1,84 @@
+{
+  "buildCommand" : {
+    "command" : "build",
+    "skipDependencies" : false,
+    "style" : "buildOnly"
+  },
+  "configuredTargets" : [
+    {
+      "guid" : "933e787d977d129af2c106bd36431a8d7098ba5ea5769d6b7e690613c9f3e7b7"
+    }
+  ],
+  "containerPath" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard.xcodeproj",
+  "continueBuildingAfterErrors" : false,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "install",
+    "activeArchitecture" : "undefined_arch",
+    "activeRunDestination" : {
+      "disableOnlyActiveArch" : true,
+      "hostTargetedPlatform" : null,
+      "platform" : "macosx",
+      "sdk" : "macosx26.4",
+      "sdkVariant" : "macos",
+      "supportedArchitectures" : [
+        "arm64",
+        "arm64e",
+        "x86_64",
+        "x86_64h"
+      ],
+      "targetArchitecture" : "undefined_arch"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Products",
+      "derivedDataPath" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build",
+      "indexDataStoreFolderPath" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Index.noindex/PrecompiledHeaders",
+      "pchPath" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Release",
+    "overrides" : {
+      "commandLine" : {
+        "table" : {
+          "DSTROOT" : "/"
+        }
+      },
+      "synthesized" : {
+        "table" : {
+          "ACTION" : "install",
+          "ASSET_PACK_FOLDER_PATH" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/InstallationBuildProductsLocation/OnDemandResources",
+          "ASSETCATALOG_COMPILER_FLATTENED_APP_ICON_PATH" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/BuildProductsPath/ProductIcon.png",
+          "COLOR_DIAGNOSTICS" : "YES",
+          "DEPLOYMENT_LOCATION" : "YES",
+          "DEPLOYMENT_POSTPROCESSING" : "YES",
+          "diagnostic_message_length" : "123",
+          "DSTROOT" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/InstallationBuildProductsLocation",
+          "EMBED_ASSET_PACKS_IN_PRODUCT_BUNDLE" : "NO",
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_SIGNATURE_AGGREGATION" : "YES",
+          "ENABLE_XOJIT_PREVIEWS" : "YES",
+          "INDEX_ENABLE_DATA_STORE" : "NO",
+          "MESSAGES_APPLICATION_EXTENSION_SUPPORT_FOLDER_PATH" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/BuildProductsPath/MessagesApplicationExtensionSupport",
+          "MESSAGES_APPLICATION_SUPPORT_FOLDER_PATH" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/BuildProductsPath/MessagesApplicationSupport",
+          "OBJROOT" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/IntermediateBuildFilesPath",
+          "ONLY_ACTIVE_ARCH" : "YES",
+          "SHARED_PRECOMPS_DIR" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/PrecompiledHeaders",
+          "SIGNATURE_METADATA_FOLDER_PATH" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/BuildProductsPath/Signatures",
+          "SWIFT_STDLIB_TOOL_UNSIGNED_DESTINATION_DIR" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/BuildProductsPath/SwiftSupport",
+          "SYMROOT" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/BuildProductsPath",
+          "WATCHKIT_2_SUPPORT_FOLDER_PATH" : "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/build/Build/Intermediates.noindex/ArchiveIntermediates/MacClipboard/BuildProductsPath/WatchKitSupport2"
+        }
+      }
+    }
+  },
+  "schemeCommand" : "archive",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}

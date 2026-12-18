@@ -1,0 +1,40 @@
+{
+  "source": "/Users/tanatornz/Desktop/poc-ai/mac-clipboard/MacClipboard/ClipboardItemRow.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Unpin item",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pin item",
+        "location": {
+          "startingColumn": 50,
+          "startingLine": 135
+        }
+      },
+      {
+        "comment": "",
+        "key": "Copy to clipboard",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove from history",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 152
+        }
+      }
+    ]
+  },
+  "version": 1
+}
