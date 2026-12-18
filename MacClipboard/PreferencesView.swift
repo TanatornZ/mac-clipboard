@@ -1,56 +1,56 @@
 import SwiftUI
 
-/// Inline preferences panel shown as a popover from the gear icon in the
-/// clipboard history header.
 struct PreferencesView: View {
-
     @ObservedObject var settings: ClipboardSettings
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        let palette = ClipboardPalette(scheme: colorScheme)
+
+        VStack(alignment: .leading, spacing: 12) {
             Text("Preferences")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
-            Divider()
-
-            VStack(alignment: .leading, spacing: 10) {
-                // History limit
-                HStack {
-                    Text("History limit:")
-                        .frame(width: 110, alignment: .leading)
-                    Stepper(
-                        "\(settings.maxItems) items",
-                        value: $settings.maxItems,
-                        in: 10...500,
-                        step: 10
-                    )
+            VStack(spacing: 9) {
+                Stepper(
+                    value: $settings.maxItems,
+                    in: 10...500,
+                    step: 10
+                ) {
+                    settingLabel("History limit", value: "\(settings.maxItems) items", palette: palette)
                 }
-
-                // Poll interval
-                HStack {
-                    Text("Poll interval:")
-                        .frame(width: 110, alignment: .leading)
-                    Stepper(
-                        String(format: "%.2f s", settings.pollInterval),
-                        value: $settings.pollInterval,
-                        in: 0.25...5.0,
-                        step: 0.25
-                    )
+                Stepper(
+                    value: $settings.pollInterval,
+                    in: 0.25...5.0,
+                    step: 0.25
+                ) {
+                    settingLabel("Poll interval", value: String(format: "%.2f s", settings.pollInterval), palette: palette)
                 }
             }
             .font(.subheadline)
+            .padding(10)
+            .background(palette.frost, in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(palette.rule).allowsHitTesting(false))
 
-            Divider()
-
-            Button("Restore Defaults") {
-                settings.maxItems     = ClipboardSettings.defaultMaxItems
-                settings.pollInterval = ClipboardSettings.defaultPollInterval
-            }
-            .buttonStyle(.borderless)
-            .font(.caption)
-            .foregroundColor(.secondary)
+            Button("Restore Defaults", action: settings.restoreDefaults)
+                .buttonStyle(ClipboardTextButtonStyle(palette: palette))
         }
-        .padding(16)
+        .padding(14)
         .frame(width: 300)
+        .foregroundColor(palette.ink)
+        .background(palette.panel)
+        .tint(palette.indigo)
+    }
+
+    private func settingLabel(_ name: String, value: String, palette: ClipboardPalette) -> some View {
+        HStack(spacing: 10) {
+            Text(name)
+            Spacer()
+            Text(value)
+                .monospacedDigit()
+                .foregroundColor(palette.slate)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

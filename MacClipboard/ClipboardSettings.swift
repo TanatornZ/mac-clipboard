@@ -11,17 +11,18 @@ final class ClipboardSettings: ObservableObject {
 
     static let defaultMaxItems    = 50
     static let defaultPollInterval = 0.5
+    private let defaults: UserDefaults
 
     // MARK: - Published Properties
 
     /// Maximum number of *unpinned* items kept in history (10 – 500).
     @Published var maxItems: Int {
-        didSet { UserDefaults.standard.set(maxItems, forKey: Keys.maxItems) }
+        didSet { defaults.set(maxItems, forKey: Keys.maxItems) }
     }
 
     /// How often (in seconds) the pasteboard is polled for new content (0.25 – 5.0).
     @Published var pollInterval: Double {
-        didSet { UserDefaults.standard.set(pollInterval, forKey: Keys.pollInterval) }
+        didSet { defaults.set(pollInterval, forKey: Keys.pollInterval) }
     }
 
     // MARK: - Private
@@ -33,11 +34,17 @@ final class ClipboardSettings: ObservableObject {
 
     // MARK: - Init
 
-    init() {
-        let storedMax = UserDefaults.standard.integer(forKey: Keys.maxItems)
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        let storedMax = defaults.integer(forKey: Keys.maxItems)
         maxItems = (10...500).contains(storedMax) ? storedMax : Self.defaultMaxItems
 
-        let storedInterval = UserDefaults.standard.double(forKey: Keys.pollInterval)
+        let storedInterval = defaults.double(forKey: Keys.pollInterval)
         pollInterval = (0.25...5.0).contains(storedInterval) ? storedInterval : Self.defaultPollInterval
+    }
+
+    func restoreDefaults() {
+        maxItems = Self.defaultMaxItems
+        pollInterval = Self.defaultPollInterval
     }
 }

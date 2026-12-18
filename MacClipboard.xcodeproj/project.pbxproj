@@ -20,6 +20,12 @@
 		AA0000000000000000000B0B /* PersistenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0D /* PersistenceManager.swift */; };
 		AA0000000000000000000B0C /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0E /* PreferencesView.swift */; };
 		AA0000000000000000000B0D /* KeyboardHandlerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0F /* KeyboardHandlerView.swift */; };
+		AA0000000000000000000B0E /* ClipboardFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A10 /* ClipboardFeatureTests.swift */; };
+		AA0000000000000000000B0F /* ClipboardItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A03 /* ClipboardItem.swift */; };
+		AA0000000000000000000B10 /* ClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A04 /* ClipboardManager.swift */; };
+		AA0000000000000000000B11 /* ClipboardSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0C /* ClipboardSettings.swift */; };
+		AA0000000000000000000B12 /* PersistenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0D /* PersistenceManager.swift */; };
+		AA0000000000000000000B13 /* KeyboardHandlerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A0F /* KeyboardHandlerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +44,8 @@
 		AA0000000000000000000A0D /* PersistenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceManager.swift; sourceTree = "<group>"; };
 		AA0000000000000000000A0E /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000A0F /* KeyboardHandlerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardHandlerView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000A10 /* ClipboardFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardFeatureTests.swift; sourceTree = "<group>"; };
+		AA0000000000000000000A11 /* MacClipboardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacClipboardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,6 +64,7 @@
 			isa = PBXGroup;
 			children = (
 				AA000000000000000000C002 /* MacClipboard */,
+				AA000000000000000000C005 /* MacClipboardTests */,
 				AA000000000000000000C004 /* Frameworks */,
 				AA000000000000000000C003 /* Products */,
 			);
@@ -85,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000A0B /* MacClipboard.app */,
+				AA0000000000000000000A11 /* MacClipboardTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,6 +105,14 @@
 				AA0000000000000000000A09 /* Carbon.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000C005 /* MacClipboardTests */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000A10 /* ClipboardFeatureTests.swift */,
+			);
+			path = MacClipboardTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -116,6 +134,21 @@
 			productName = MacClipboard;
 			productReference = AA0000000000000000000A0B /* MacClipboard.app */;
 			productType = "com.apple.product-type.application";
+		};
+		AA000000000000000000E002 /* MacClipboardTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000F00A /* Build configuration list for PBXNativeTarget "MacClipboardTests" */;
+			buildPhases = (
+				AA000000000000000000D004 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacClipboardTests;
+			productName = MacClipboardTests;
+			productReference = AA0000000000000000000A11 /* MacClipboardTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -146,6 +179,7 @@
 			projectRoot = "";
 			targets = (
 				AA000000000000000000E001 /* MacClipboard */,
+				AA000000000000000000E002 /* MacClipboardTests */,
 			);
 		};
 /* End PBXProject section */
@@ -177,6 +211,19 @@
 				AA0000000000000000000B0B /* PersistenceManager.swift in Sources */,
 				AA0000000000000000000B0C /* PreferencesView.swift in Sources */,
 				AA0000000000000000000B0D /* KeyboardHandlerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000D004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000B0E /* ClipboardFeatureTests.swift in Sources */,
+				AA0000000000000000000B0F /* ClipboardItem.swift in Sources */,
+				AA0000000000000000000B10 /* ClipboardManager.swift in Sources */,
+				AA0000000000000000000B11 /* ClipboardSettings.swift in Sources */,
+				AA0000000000000000000B12 /* PersistenceManager.swift in Sources */,
+				AA0000000000000000000B13 /* KeyboardHandlerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -340,6 +387,26 @@
 			};
 			name = Release;
 		};
+		AA000000000000000000F008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macclipboard.MacClipboardTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA000000000000000000F009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.macclipboard.MacClipboardTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -357,6 +424,15 @@
 			buildConfigurations = (
 				AA000000000000000000F001 /* Debug */,
 				AA000000000000000000F002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000F00A /* Build configuration list for PBXNativeTarget "MacClipboardTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000F008 /* Debug */,
+				AA000000000000000000F009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -16,39 +16,26 @@ final class PersistenceManager {
 
     // MARK: - Singleton
 
-    static let shared = PersistenceManager()
+    static let shared = PersistenceManager(directory: storageDirectory)
+
+    private static var storageDirectory: URL {
+        let fileManager = FileManager.default
+        let base = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? fileManager.temporaryDirectory
+        return base.appendingPathComponent("MacClipboard", isDirectory: true)
+    }
 
     // MARK: - Paths
 
-    private let appSupportURL: URL
     private let catalogURL: URL
     private let imagesDir: URL
 
     // MARK: - Init
 
-    private init() {
-        guard let base = FileManager.default
-            .urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("MacClipboard", isDirectory: true)
-        else {
-            // Extremely unlikely; fall back to a temp dir so the app still works.
-            let fallback = URL(fileURLWithPath: NSTemporaryDirectory())
-                .appendingPathComponent("MacClipboard", isDirectory: true)
-            appSupportURL = fallback
-            catalogURL    = fallback.appendingPathComponent("history.json")
-            imagesDir     = fallback.appendingPathComponent("Images", isDirectory: true)
-            try? FileManager.default.createDirectory(at: imagesDir,
-                                                     withIntermediateDirectories: true)
-            return
-        }
-        appSupportURL = base
-        catalogURL    = base.appendingPathComponent("history.json")
-        imagesDir     = base.appendingPathComponent("Images", isDirectory: true)
-
-        try? FileManager.default.createDirectory(at: appSupportURL,
-                                                 withIntermediateDirectories: true)
-        try? FileManager.default.createDirectory(at: imagesDir,
-                                                 withIntermediateDirectories: true)
+    init(directory: URL) {
+        catalogURL = directory.appendingPathComponent("history.json")
+        imagesDir = directory.appendingPathComponent("Images", isDirectory: true)
+        try? FileManager.default.createDirectory(at: imagesDir, withIntermediateDirectories: true)
     }
 
     // MARK: - Save

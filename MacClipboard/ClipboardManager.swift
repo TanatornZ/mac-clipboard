@@ -5,7 +5,7 @@ import Combine
 /// Polls `NSPasteboard` for changes and maintains clipboard history.
 ///
 /// - Supports plain text and images.
-/// - Deduplicates consecutive identical text copies (preserving pin state).
+/// - Deduplicates identical text copies (preserving pin state).
 /// - Limits *unpinned* history to `settings.maxItems` entries; pinned items
 ///   are never auto-removed.
 /// - Persists history to disk via `PersistenceManager` and restores it on
@@ -21,6 +21,9 @@ final class ClipboardManager: ObservableObject {
     // MARK: - Dependencies
 
     let settings: ClipboardSettings
+    private let pasteboard: NSPasteboard
+    private let persistence: PersistenceManager
+    private let saveQueue = DispatchQueue(label: "com.macclipboard.history-save", qos: .utility)
 
     // MARK: - Private State
 
@@ -30,28 +33,32 @@ final class ClipboardManager: ObservableObject {
 
     // MARK: - Init / Deinit
 
-    init(settings: ClipboardSettings) {
-        self.settings       = settings
-        lastChangeCount     = NSPasteboard.general.changeCount
+    init(
+        settings: ClipboardSettings,
+        pasteboard: NSPasteboard = .general,
+        persistence: PersistenceManager = .shared
+    ) {
+        self.settings = settings
+        self.pasteboard = pasteboard
+        self.persistence = persistence
+        lastChangeCount = pasteboard.changeCount
 
         // Restore persisted history before starting the monitor.
-        items = PersistenceManager.shared.load()
+        items = persistence.load()
 
-        startMonitoring()
+        restartMonitoring(interval: settings.pollInterval)
 
         // Restart the poll timer whenever the interval preference changes.
         settings.$pollInterval
             .dropFirst()
-            .sink { [weak self] _ in self?.restartMonitoring() }
+            .sink { [weak self] interval in self?.restartMonitoring(interval: interval) }
             .store(in: &cancellables)
 
         // Persist history to disk whenever items change (debounced).
         $items
             .debounce(for: .milliseconds(300), scheduler: RunLoop.main)
-            .sink { items in
-                DispatchQueue.global(qos: .utility).async {
-                    PersistenceManager.shared.save(items)
-                }
+            .sink { [saveQueue] items in
+                saveQueue.async { persistence.save(items) }
             }
             .store(in: &cancellables)
     }
@@ -62,8 +69,8 @@ final class ClipboardManager: ObservableObject {
 
     // MARK: - Monitoring
 
-    func startMonitoring() {
-        let interval = settings.pollInterval
+    private func restartMonitoring(interval: TimeInterval) {
+        stopMonitoring()
         let t = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
             self?.checkClipboard()
         }
@@ -71,26 +78,18 @@ final class ClipboardManager: ObservableObject {
         timer = t
     }
 
-    func stopMonitoring() {
+    private func stopMonitoring() {
         timer?.invalidate()
         timer = nil
     }
 
-    private func restartMonitoring() {
-        stopMonitoring()
-        startMonitoring()
-    }
-
     private func checkClipboard() {
-        let pasteboard = NSPasteboard.general
         guard pasteboard.changeCount != lastChangeCount else { return }
         lastChangeCount = pasteboard.changeCount
         captureCurrentClipboard()
     }
 
     private func captureCurrentClipboard() {
-        let pasteboard = NSPasteboard.general
-
         // Check for image first — some sources write both an image and a
         // string representation; we prefer the richer type.
         if let images = pasteboard.readObjects(forClasses: [NSImage.self],
@@ -138,12 +137,23 @@ final class ClipboardManager: ObservableObject {
 
     // MARK: - Actions
 
+    func history(matching query: String) -> [ClipboardItem] {
+        let matches = query.isEmpty ? items : items.filter {
+            $0.displayText.localizedCaseInsensitiveContains(query)
+        }
+        return matches.filter(\.isPinned) + matches.filter { !$0.isPinned }
+    }
+
+    /// Finish previously queued writes before committing the final snapshot.
+    func flushHistory() {
+        saveQueue.sync { persistence.save(items) }
+    }
+
     /// Writes `item` back onto the system pasteboard.
     ///
     /// The change count is updated immediately so the polling loop does not
     /// re-add the same content.
     func copyToClipboard(_ item: ClipboardItem) {
-        let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
 
         switch item.contentType {

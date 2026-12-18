@@ -3,7 +3,7 @@ import Carbon
 import SwiftUI
 
 /// Manages the status-bar item, popover window, and global hotkey lifecycle.
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     // MARK: - Properties
 
@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         HotkeyManager.shared.unregister()
         // Flush any pending debounced save immediately on quit.
-        PersistenceManager.shared.save(clipboardManager.items)
+        clipboardManager.flushHistory()
     }
 
     // MARK: - Status Bar
@@ -51,8 +51,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         popover = NSPopover()
-        popover.contentSize = NSSize(width: 340, height: 500)
+        popover.contentSize = ContentView.panelSize
         popover.behavior = .transient
+        popover.delegate = self
         popover.contentViewController = NSHostingController(
             rootView: ContentView(
                 clipboardManager: clipboardManager,
@@ -113,6 +114,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func closePopover() {
         popover.performClose(nil)
+    }
+
+    func popoverDidClose(_ notification: Notification) {
         if let monitor = eventMonitor {
             NSEvent.removeMonitor(monitor)
             eventMonitor = nil
